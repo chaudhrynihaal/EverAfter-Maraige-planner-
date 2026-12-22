@@ -119,12 +119,16 @@
 
   const SUPABASE_URL = 'https://zqkkfnhwuudqioccyvwn.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpxa2tmbmh3dXVkcWlvY2N5dnduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMDgzOTYsImV4cCI6MjEwMDg4NDM5Nn0.5a-v9k1I9GYU9HyjDjvh66YCG7OX-IxOh79zV1e3UC8';
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  // Identifies which couple this QR code belongs to — the same `w` param the
-  // guestbook and photo pages use. Without it a submission can't be scoped to
-  // a wedding, so it would never reach anyone.
+  // Identifies which couple this QR code belongs to (`w`), the same param
+  // the guestbook and photo pages use, and the secret Supabase RLS requires
+  // to actually act on that wedding's rows (`k`) — without the secret
+  // header, every request is rejected outright, not just unscoped.
   const weddingId = new URLSearchParams(window.location.search).get('w') || null;
+  const weddingSecret = new URLSearchParams(window.location.search).get('k') || null;
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    global: { headers: weddingSecret ? { 'x-wedding-secret': weddingSecret } : {} },
+  });
 
   // Guest uploads are capped well below the app's own limit: a wedding guest
   // on venue wi-fi shouldn't be pushing a 300MB clip.

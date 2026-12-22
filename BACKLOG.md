@@ -1,0 +1,38 @@
+# Backlog
+
+- Development build (EAS)
+- Device test: Save as video
+- Device test: partner sync on two phones
+- Push setup: deploy send-push function
+- Push setup: webhook secret + Vault values
+- Push setup: Android FCM key
+- Android music in video export
+- Voice note sound in video export
+- Smoother video clips in video export
+- Bundled montage music tracks
+- Photo, receipt and contract files syncing between phones
+- Backup restore / reset while linked
+- Paywall wiring
+- UI: new colours, fonts and buttons
+- UI: splash and intro screens
+- UI: sign-in screens
+- UI: onboarding steps
+- UI: Home screen
+- UI: bell / notification list
+- UI: bottom tabs (where Budget and More go)
+- UI: restyle remaining screens
+- Fonts from Figma
+- Illustrations as SVG
+- Full-quality photos
+- Paper texture
+- Exact colours from Figma
+- Apple sign-in
+- Google sign-in
+- Reset password by link
+- Terms of Service and Privacy Policy pages
+- Planner / family member role
+- Vera: photo input
+- Vera: voice input
+- Vera: `< >` icon
+- Proposal planning
+- Outdated packages: expo-notifications, expo-sharing, expo-video

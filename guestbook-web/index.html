@@ -139,15 +139,19 @@
 <script type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  // Same project the EverAfter app reads from — filled in at deploy time.
+  // Same project The Wedding Journal app reads from — filled in at deploy time.
   const SUPABASE_URL = 'https://zqkkfnhwuudqioccyvwn.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpxa2tmbmh3dXVkcWlvY2N5dnduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMDgzOTYsImV4cCI6MjEwMDg4NDM5Nn0.5a-v9k1I9GYU9HyjDjvh66YCG7OX-IxOh79zV1e3UC8';
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  // Identifies which couple this page's QR code belongs to — without it,
-  // every couple's guests would upload into the same shared table and every
-  // couple's app would read every other couple's submissions back.
+  // Identifies which couple this page's QR code belongs to (`w`), and the
+  // secret Supabase RLS requires to actually act on that wedding's rows
+  // (`k`) — without the secret header, every request is rejected outright,
+  // not just misattributed.
   const weddingId = new URLSearchParams(window.location.search).get('w') || null;
+  const weddingSecret = new URLSearchParams(window.location.search).get('k') || null;
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    global: { headers: weddingSecret ? { 'x-wedding-secret': weddingSecret } : {} },
+  });
 
   const MAX_SECONDS = 60;
 
@@ -196,7 +200,7 @@
   // flip this themselves until the on-screen preview looks right; the CSS
   // is applied to both the live preview and the review playback (kept in
   // sync), and the same choice is saved alongside the video so the
-  // EverAfter app can play it back mirrored the same way.
+  // The Wedding Journal app can play it back mirrored the same way.
   let mirrored = true;
   // 'user' = front/selfie camera, 'environment' = back camera. Distinct
   // from `mirrored` above — this actually swaps which physical camera is
